@@ -6,8 +6,9 @@ function ActorList({ title, actors }) {
     <section className="actor-list">
       <h2 className="actor-list__title">{title}</h2>
       <div className="actor-list__grid">
-        {actors.map(actor => (
+        {actors.map((actor) => (
           <ActorCard
+            key={actor.id}
             fullName={actor.name}
             birthYear={actor.birthYear}
             country={actor.country}
