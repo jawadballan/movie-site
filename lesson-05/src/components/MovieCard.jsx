@@ -13,6 +13,8 @@ function MovieCard({ title, year, duration, genre, rating, poster, available }) 
       <div className="movie-card__poster">
         <img src={poster} alt={title} />
         {available && <span className="movie-card__badge">זמין לצפייה</span>}
+        {/* if clicked it will change the like to true by handleLike function if
+        not it staies false */}
         <button className="movie-card__like" onClick={handleLike}>
           {liked ? "♥" : "♡"}
         </button>
@@ -29,6 +31,9 @@ function MovieCard({ title, year, duration, genre, rating, poster, available }) 
       </div>
     </article>
   );
+}
+MovieCard.defaultProps = {
+
 }
 
 export default MovieCard;

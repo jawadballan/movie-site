@@ -8,8 +8,8 @@ function MovieList({ title, movies }) {
       {movies.length === 0 ? (
         <p className="movie-list__empty">
           לא נמצאו סרטים. נסו לשנות את החיפוש או את הסינון.
-        </p>
-      ) : (
+        </p>) 
+        : (
         <div className="movie-list__grid">
           {movies.map((movie) => (
             <MovieCard

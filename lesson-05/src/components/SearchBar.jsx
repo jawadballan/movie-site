@@ -14,14 +14,14 @@ function SearchBar({
         <span className="search-bar__label">חיפוש</span>
         <input
           className={
-            query
-              ? "search-bar__input search-bar__input--active"
-              : "search-bar__input"
+            query  //if we searched
+              ? "search-bar__input search-bar__input--active" //css 
+              : "search-bar__input" // css
           }
-          type="text"
+          type="text" 
           placeholder="שם הסרט..."
           value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
+          onChange={(e) => onQueryChange(e.target.value)}  // every time we update add or delet a cahar the set query will change or get updated
         />
       </label>
 
@@ -49,7 +49,7 @@ function SearchBar({
         <select
           className="search-bar__input"
           value={sortBy}
-          onChange={(e) => onSortChange(e.target.value)}
+          onChange={(e) => onSortChange(e.target.value)}//every time we change this will update the sort change
         >
           <option value="rating">לפי דירוג</option>
           <option value="year">לפי שנה</option>

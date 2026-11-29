@@ -5,11 +5,12 @@ import MovieList from "./components/MovieList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
 import { movies } from "./data/movies.js";
+import ColorPicker from "./components/ColorPicker.jsx"
 
 function App() {
   const [movieList, setMovieList] = useState(movies);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(""); //query is equal to "" nothing when we call fun
   const [genre, setGenre] = useState("all");
   const [sortBy, setSortBy] = useState("rating");
 
@@ -31,14 +32,14 @@ function App() {
   }
   shownMovies = [...shownMovies].sort(compareMovies);
 
-  const isFiltered = onlyAvailable || genre !== "all" || text !== "";
+  const isFiltered = onlyAvailable || genre !== "all" || text !== ""; // after all fillter if we did fillter one we change isFiltered to true son a resetFilters button uppear
 
   function compareMovies(a, b) {
     if (sortBy === "year") {
       return b.year - a.year;
     }
     if (sortBy === "title") {
-      return a.title.localeCompare(b.title);
+      return a.title.localeCompare(b.title); //what does localCompare do
     }
     return b.rating - a.rating;
   }
@@ -65,9 +66,7 @@ function App() {
           <h1>הקטלוג</h1>
           <p>סרטים שכדאי לראות — הישנים הטובים והחדשים.</p>
         </section>
-
         <MovieList title="הכי מדורגים" movies={topRated} />
-
         <div className="toolbar">
           <SearchBar
             query={query}
@@ -89,7 +88,6 @@ function App() {
             </button>
           )}
         </div>
-
         <MovieList
           title={`כל הסרטים (${shownMovies.length})`}
           movies={shownMovies}
@@ -97,7 +95,9 @@ function App() {
 
         <AddMovieForm onAdd={addMovie} />
       </main>
+      <ColorPicker />
       <Footer />
+      
     </>
   );
 }
