@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { actors } from "../data/actors.js";
 import "./MoviePage.css";
+import MovieNav from "../components/MovieNav.jsx";
 
 function MoviePage({ movies }) {
   const { id } = useParams();
@@ -22,15 +23,28 @@ function MoviePage({ movies }) {
 
   return (
     <article className="movie-page">
-      <img className="movie-page__poster" src={movie.poster} alt={movie.title} />
+      <img
+        className="movie-page__poster"
+        src={movie.poster}
+        alt={movie.title}
+      />
 
       <div className="movie-page__info">
-        <h1 className="movie-page__title">{movie.title}</h1>
+        <h1 className="movie-page__title">
+          <MovieNav movies={movies} currentId={movie.id} />
+          {movie.title}
+        </h1>
         <p className="movie-page__meta">
           {movie.year} · {movie.duration} דק׳ · {movie.genre}
         </p>
         <p className="movie-page__rating">★ {movie.rating}</p>
-        <p className={movie.available ? "movie-page__status movie-page__status--on" : "movie-page__status"}>
+        <p
+          className={
+            movie.available
+              ? "movie-page__status movie-page__status--on"
+              : "movie-page__status"
+          }
+        >
           {movie.available ? "זמין לצפייה" : "לא זמין כרגע"}
         </p>
 
@@ -39,7 +53,7 @@ function MoviePage({ movies }) {
           <p className="movie-page__empty">אין מידע על השחקנים.</p>
         ) : (
           <ul className="movie-page__cast">
-            {cast.map(actor => (
+            {cast.map((actor) => (
               <li className="movie-page__actor" key={actor.id}>
                 <img src={actor.photo} alt={actor.name} />
                 <span>{actor.name}</span>
